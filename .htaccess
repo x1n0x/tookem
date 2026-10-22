@@ -10,6 +10,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Прямой запрос /404.html тоже отвечает 404, а не 200: иначе поисковики видят
+  # «обычную» страницу с noindex и показывают её в отчётах как исключённую.
+  # REDIRECT_STATUS пуст только у внешнего запроса — ErrorDocument не зациклится.
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteRule ^404\.html$ - [R=404,L]
+
   # www -> без www (http -> https Plesk делает сам)
   RewriteCond %{HTTP_HOST} ^www\.tookem\.kz$ [NC]
   RewriteRule ^(.*)$ https://tookem.kz/$1 [R=301,L]
