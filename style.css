@@ -3541,7 +3541,7 @@ header.scrolled {
 
 /* Самые узкие телефоны: длинные слова в заголовке не рвутся */
 @media (max-width: 359px) {
-  .pd-hero .pd-hero__title { font-size: 1.55rem; }
+  .pd-hero:not(.pd-hero--home) .pd-hero__title { font-size: 1.4rem; }
 }
 
 /* Четыре карточки: два ряда по две, без одинокой в последнем ряду */
