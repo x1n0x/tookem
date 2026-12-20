@@ -196,6 +196,14 @@ address { font-style: normal; }
   will-change: auto;
 }
 
+/* Первый экран главной виден сразу, без ожидания скрипта */
+.hero .fade-up {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
 /* ============================================================
    BUTTONS
    ============================================================ */
@@ -1041,6 +1049,9 @@ header.scrolled {
 
 /* Ссылка на статью справочника — третичное действие карточки */
 .catalog-card__article {
+  line-height: 1.45;
+  min-height: 2.9em; /* две строки — кнопки соседних карточек на одном уровне */
+  text-align: center;
   position: relative;
   z-index: 2;
   align-self: center;
@@ -1357,6 +1368,7 @@ header.scrolled {
 }
 
 .footer__contacts a {
+  padding: 0.3rem 0;
   font-weight: 300;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.45);
@@ -1383,6 +1395,7 @@ header.scrolled {
 }
 
 .footer__nav a {
+  padding: 0.3rem 0;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.65);
   transition: color 0.2s ease;
@@ -1533,6 +1546,8 @@ header.scrolled {
   /* Отступ снизу под bottom bar (~58px + safe area) */
   body {
     padding-bottom: calc(58px + env(safe-area-inset-bottom));
+    /* Полоса под подвалом — его же цвета */
+    background: linear-gradient(#1E1C1A, #1E1C1A) bottom / 100% 120px no-repeat var(--color-bg);
   }
 
 
@@ -2110,6 +2125,8 @@ header.scrolled {
 }
 
 .pd-crumbs a {
+  display: inline-block;
+  padding: 0.35rem 0;
   color: rgba(255, 255, 255, 0.6);
   transition: color 0.2s ease;
 }
@@ -2169,6 +2186,9 @@ header.scrolled {
   overflow-wrap: break-word;
   margin-bottom: 1.35rem;
 }
+
+/* Для длинных слов: «электрооборудования» не должно рваться посередине */
+.pd-hero__title--long { font-size: clamp(1.55rem, 3.5vw, 2.85rem); }
 
 .pd-hero__title span { color: var(--color-green-light); }
 
@@ -2331,6 +2351,7 @@ header.scrolled {
 @media (min-width: 900px) {
   .pd-aside {
     position: sticky;
+    align-self: start;
     top: calc(var(--header-h) + 1.5rem);
   }
 }
@@ -2349,6 +2370,7 @@ header.scrolled {
 .pd-chips {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 0.6rem;
 }
 
@@ -2424,7 +2446,6 @@ header.scrolled {
    ПАСПОРТ-ШИЛЬДИК — сигнатурный элемент (характеристики)
    ============================================================ */
 .pd-datasheet {
-  max-width: 920px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: 12px;
@@ -2566,7 +2587,13 @@ header.scrolled {
 }
 
 @media (min-width: 640px) {
+  .pd-related { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
   .pd-related { grid-template-columns: repeat(3, 1fr); }
+  /* Четыре карточки — ровно 2×2, без одинокой в нижнем ряду */
+  .pd-related:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
 }
 
 .pd-related__card {
@@ -2665,6 +2692,8 @@ header.scrolled {
 @media (min-width: 768px) {
   .contact-form-block { padding: 2.5rem; }
 }
+
+.pd-block .container > .contact-form-block:first-child { margin-top: 0; }
 
 .contact-form__title {
   font-family: var(--font-main);
@@ -3000,3 +3029,156 @@ header.scrolled {
 }
 
 .reviews-badge__link:hover { color: var(--color-blue); }
+
+/* ============================================================
+   СТРАНИЦА ПРОДУКТА — исполнения, фото, цена, заявка
+   ============================================================ */
+/* Живое фото в hero: вертикальный кадр, шкаф целиком */
+.pd-hero__media--photo img {
+  aspect-ratio: 1 / 1;
+  object-position: 50% 88%;
+}
+
+.pd-head {
+  max-width: 62ch;
+  margin-bottom: 2rem;
+}
+
+.pd-types {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) { .pd-types { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .pd-types { grid-template-columns: repeat(3, 1fr); } }
+
+.pd-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.pd-type__title {
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.pd-type__text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.pd-type__link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.pd-type__link,
+.pd-link {
+  color: var(--color-green-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pd-type__link { font-size: 0.95rem; }
+
+.pd-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 0.9rem;
+}
+
+@media (min-width: 900px) {
+  .pd-photos { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+}
+
+/* Вертикальные шкафы: кадр 3:4 вместо общего 4:3, подпись под фото */
+.gallery__item.pd-photo {
+  aspect-ratio: auto;
+  overflow: visible;
+  cursor: default;
+}
+
+.pd-photo .gallery__btn {
+  aspect-ratio: 3 / 4;
+  height: auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.pd-photo__caption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.pd-factor {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pd-factor:first-child { padding-top: 0; }
+
+.pd-factor dt {
+  font-family: var(--font-main);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.pd-factor dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .pd-factor {
+    display: grid;
+    grid-template-columns: 0.36fr 0.64fr;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+  .pd-factor dd { margin: 0; }
+}
+
+.pd-note {
+  margin-top: 1.5rem;
+  line-height: 1.75;
+}
+
+.pd-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.pd-ask__hint {
+  flex: 1 1 280px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.pd-ask__hint a {
+  color: var(--color-green-text);
+  font-weight: 700;
+}
+
+@media (max-width: 479px) {
+  .pd-ask .btn-primary { width: 100%; padding-inline: 1rem; }
+}

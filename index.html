@@ -102,14 +102,23 @@
   <link rel="canonical" href="https://tookem.kz/" />
 
   <!-- Preload критических ресурсов -->
-  <link rel="preload" href="assets/primery-rabot/hero.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="assets/primery-rabot/hero-m.webp" as="image" type="image/webp" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" href="assets/primery-rabot/hero.webp" as="image" type="image/webp" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/Uni Sans Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/NexaText-Light.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=20261005">
+  <link rel="stylesheet" href="style.css?v=20261220">
 
   <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X752G2W1D5"></script>
+  <!-- Сам скрипт (180 КБ) грузим после страницы, чтобы он не тормозил первый экран; события до этого копятся в dataLayer -->
+  <script>
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-X752G2W1D5';
+      document.head.appendChild(s);
+    });
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -207,6 +216,7 @@
     <section class="hero" id="hero" aria-label="Главный баннер">
       <div class="hero__bg">
         <picture>
+          <source srcset="assets/primery-rabot/hero-m.webp" media="(max-width: 767px) and (orientation: portrait)" type="image/webp">
           <source srcset="assets/primery-rabot/hero.webp" type="image/webp">
           <img
             src="assets/primery-rabot/hero.jpg"
@@ -505,7 +515,7 @@
               <li>Гипермаркет Magnum, ТРК «Mall Aport»</li>
               <li>Кинокомплекс в ТРЦ «Mega Alma-Ata»</li>
               <li>Станция метро «Калкаман-2»</li>
-              <li>Пункт пропуска «Кольжат», ДДД</li>
+              <li>Пункт пропуска «Кольжат»</li>
               <li>Мясоперерабатывающий завод АО «Алель Агро»</li>
             </ul>
             <p class="projects__more">и многие другие объекты по всему Казахстану</p>
@@ -600,7 +610,7 @@
             </div>
             <h3 class="benefit__title">Стабильность</h3>
             <p class="benefit__text">
-              Более 20 лет на рынке Казахстана. Постоянные клиенты — BI Group, Basis и ведущие застройщики республики.
+              Более 20 лет на рынке Казахстана. Постоянные клиенты — BI Group, BAZIS и ведущие застройщики республики.
             </p>
           </div>
 
@@ -917,6 +927,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261005"></script>
+  <script src="script.js?v=20261220"></script>
 </body>
 </html>
