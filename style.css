@@ -3182,3 +3182,136 @@ header.scrolled {
 @media (max-width: 479px) {
   .pd-ask .btn-primary { width: 100%; padding-inline: 1rem; }
 }
+
+/* Сравнительные таблицы: на телефоне строка превращается в карточку */
+.pd-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.pd-table th,
+.pd-table td {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pd-table thead th {
+  background: #141d33;
+  color: #fff;
+  font-weight: 700;
+}
+
+.pd-table tbody th { font-weight: 700; }
+.pd-table tbody tr + tr { border-top: 1px solid var(--color-border); }
+
+@media (max-width: 639px) {
+  .pd-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pd-table,
+  .pd-table tbody,
+  .pd-table tr,
+  .pd-table tbody th,
+  .pd-table td { display: block; }
+  .pd-table tr { padding: 1rem 1.1rem; }
+  .pd-table tbody th,
+  .pd-table td { padding: 0; }
+  .pd-table tbody th { font-size: 1.02rem; }
+  .pd-table td { margin-top: 0.5rem; }
+  .pd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+}
+
+/* Однолинейные схемы */
+.pd-scheme {
+  padding: 1.4rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-text);
+}
+
+.pd-scheme svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  max-height: 430px;
+  margin: 0 auto 1rem;
+}
+
+.pd-scheme path,
+.pd-scheme circle,
+.pd-scheme ellipse,
+.pd-scheme rect {
+  fill: none;
+  stroke: #223E85;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.pd-scheme .b { stroke-width: 5; }
+.pd-scheme .d { stroke-dasharray: 5 5; }
+.pd-scheme .f { fill: #fff; }
+
+.pd-scheme text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  fill: #1E1C1A;
+}
+
+.pd-scheme .s {
+  font-size: 13px;
+  fill: #417535;
+}
+
+.pd-scheme__text {
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.pd-scheme__legend {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.pd-hero__media--scheme .pd-scheme {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Список всей продукции в каталоге */
+.pd-group + .pd-group { margin-top: 2.5rem; }
+
+.pd-group__title {
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
