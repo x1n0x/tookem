@@ -102,8 +102,7 @@
   <link rel="canonical" href="https://tookem.kz/" />
 
   <!-- Preload критических ресурсов -->
-  <link rel="preload" href="assets/primery-rabot/hero-m.webp" as="image" type="image/webp" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
-  <link rel="preload" href="assets/primery-rabot/hero.webp" as="image" type="image/webp" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
+  <link rel="preload" href="assets/primery-rabot/5-md.webp" imagesrcset="assets/primery-rabot/5-sm.webp 780w, assets/primery-rabot/5-md.webp 1100w" imagesizes="(min-width: 920px) 540px, 92vw" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="assets/fonts/Uni Sans Heavy.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/NexaText-Light.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -257,119 +256,30 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="hero" id="hero" aria-label="Главный баннер">
-      <div class="hero__bg">
-        <picture>
-          <source srcset="assets/primery-rabot/hero-m.webp" media="(max-width: 767px) and (orientation: portrait)" type="image/webp">
-          <source srcset="assets/primery-rabot/hero.webp" type="image/webp">
-          <img
-            src="assets/primery-rabot/hero.jpg"
-            alt="Производство электрооборудования Электромир Алматы"
-            class="hero__bg-img"
-            width="1680" height="1260"
-            loading="eager"
-            fetchpriority="high"
-          >
-        </picture>
-        <div class="hero__overlay" aria-hidden="true"></div>
-      </div>
-      <div class="container hero__content">
-        <h1 class="hero__title fade-up">
-          Производство<br>
-          электрооборудования<br>
-          <span class="hero__title-accent">в Алматы</span>
-        </h1>
-        <p class="hero__subtitle fade-up">
-          Собственное производство электрооборудования в Алматы — 20+ лет на рынке Казахстана.<br>
-          Изготавливаем ВРУ, ЩЭ, КТПН и щиты автоматики под ключ.
-        </p>
-        <a
-          href="https://api.whatsapp.com/send/?phone=77017771755&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7."
-          class="btn-primary fade-up"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Получить расчёт в WhatsApp
-        </a>
-        <a href="/katalog" class="btn-secondary hero__catalog fade-up">Смотреть каталог</a>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ПРИМЕРЫ РАБОТ
-         ============================================================ -->
-    <section class="section section--alt" id="photo" aria-labelledby="photo-title">
-      <div class="container">
-        <h2 class="section-title fade-up" id="photo-title">Примеры наших работ</h2>
-        <p class="section-lead fade-up">
-          Шкафы ВРУ, щиты этажные и оборудование автоматики — собственное производство в Алматы.
-        </p>
-        <div class="gallery" role="list">
-          <figure class="gallery__item fade-up" style="transition-delay:0s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 1 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/3-sm.webp" data-full="assets/primery-rabot/3.webp" alt="Вводной шкаф в цехе перед установкой двери: вводной автомат, счётчик и групповые автоматы на шинах" width="1029" height="1600" loading="lazy" class="gallery__img">
-            </button>
+    <section class="pd-hero pd-hero--home" id="hero" aria-label="Главный баннер">
+      <div class="pd-hero__bg" aria-hidden="true"></div>
+      <div class="container pd-hero__inner">
+        <div class="pd-hero__grid">
+          <div class="pd-hero__text">
+            <h1 class="pd-hero__title">Производство электрооборудования <span>в&nbsp;Алматы</span></h1>
+            <p class="pd-hero__lead">
+              Собственное производство электрооборудования в Алматы — 20+ лет на рынке Казахстана.<br>
+              Изготавливаем ВРУ, ЩЭ, КТПН и щиты автоматики под ключ.
+            </p>
+            <div class="pd-hero__actions">
+              <a href="https://api.whatsapp.com/send/?phone=77017771755&text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7." class="btn-primary" target="_blank" rel="noopener noreferrer">Получить расчёт в WhatsApp</a>
+              <a href="/katalog" class="btn-secondary">Смотреть каталог</a>
+            </div>
+          </div>
+          <div class="pd-hero__stats">
+            <div class="pd-stat"><span class="pd-stat__value">С 2004 года</span><span class="pd-stat__label">На рынке Казахстана</span></div>
+            <div class="pd-stat"><span class="pd-stat__value">5,0 в 2ГИС</span><span class="pd-stat__label">Рейтинг компании</span></div>
+            <div class="pd-stat"><span class="pd-stat__value">Свой цех</span><span class="pd-stat__label">В Алматы</span></div>
+          </div>
+          <figure class="pd-hero__media">
+            <img src="assets/primery-rabot/5-md.webp" srcset="assets/primery-rabot/5-sm.webp 780w, assets/primery-rabot/5-md.webp 1100w" sizes="(min-width: 920px) 540px, 92vw" alt="Две КТПН производства Электромир на площадке в Алматы" width="1100" height="1101" loading="eager" fetchpriority="high">
+            <figcaption class="pd-hero__media-tag">КТПН на площадке производства</figcaption>
           </figure>
-          <figure class="gallery__item fade-up" style="transition-delay:0.1s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 2 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/5-sm.webp" data-full="assets/primery-rabot/5.webp" alt="Две КТПН в синем корпусе с отсеком РУ-0,4 кВ на площадке производства" width="1680" height="1682" loading="lazy" class="gallery__img">
-            </button>
-          </figure>
-          <figure class="gallery__item fade-up" style="transition-delay:0.2s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 3 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/7-sm.webp" data-full="assets/primery-rabot/7.webp" alt="Шкаф ВРУ с закрытыми панелями: рукоятки автоматов и счётчик на лицевой стороне" width="1200" height="1600" loading="lazy" class="gallery__img">
-            </button>
-          </figure>
-          <figure class="gallery__item fade-up" style="transition-delay:0s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 4 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/9-sm.webp" data-full="assets/primery-rabot/9.webp" alt="Двухсекционный шкаф ВРУ, смонтированный в электрощитовой: вводные автоматы и отходящие линии" width="1200" height="1600" loading="lazy" class="gallery__img">
-            </button>
-          </figure>
-          <figure class="gallery__item fade-up" style="transition-delay:0.1s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 5 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/10-sm.webp" data-full="assets/primery-rabot/10.webp" alt="Шкаф на два ввода с контакторами и автоматическими выключателями, дверь открыта" width="757" height="1600" loading="lazy" class="gallery__img">
-            </button>
-          </figure>
-          <figure class="gallery__item fade-up" style="transition-delay:0.2s" role="listitem">
-            <button type="button" class="gallery__btn" aria-label="Открыть фото 6 в полноэкранном просмотре">
-              <img src="assets/primery-rabot/11-sm.webp" data-full="assets/primery-rabot/11.webp" alt="Распределительный щит: вводной автомат, медные шины и два ряда модульных автоматов" width="1150" height="1600" loading="lazy" class="gallery__img">
-            </button>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         ПАРТНЁРЫ
-         ============================================================ -->
-    <section class="section" id="partners" aria-labelledby="partners-title">
-      <div class="container">
-        <h2 class="section-title fade-up" id="partners-title">Наши партнёры</h2>
-        <p class="section-lead fade-up">
-          Используем компоненты ведущих мировых производителей — только проверенные решения для объектов Казахстана и СНГ.
-        </p>
-        <div class="partners__grid fade-up" aria-label="Логотипы партнёров">
-          <div class="partner">
-            <img src="assets/companies/abb.png" alt="ABB — партнёр Электромир" width="483" height="200" loading="lazy">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/chint.png" alt="Chint — партнёр Электромир" width="483" height="200" loading="lazy">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/schneider.png" alt="Schneider Electric — партнёр Электромир" width="483" height="200" loading="lazy">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/siemens.png" alt="Siemens — партнёр Электромир" width="483" height="200" loading="lazy">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/ekf.png" alt="EKF — партнёр Электромир" width="330" height="220" loading="lazy">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/iek.png" alt="IEK — партнёр Электромир" width="500" height="192" loading="lazy" style="mix-blend-mode: multiply;">
-          </div>
-          <div class="partner">
-            <img src="assets/companies/andeli.png" alt="Andeli — партнёр Электромир" width="800" height="300" loading="lazy">
-          </div>
         </div>
       </div>
     </section>
@@ -382,7 +292,7 @@
         <span class="section-eyebrow fade-up">Собственное производство</span>
         <h2 class="section-title fade-up" id="catalog-title">Каталог электрооборудования собственного производства</h2>
         <p class="section-lead fade-up">
-          Производство ВРУ в Алматы, щиты этажные под заказ, электрооборудование для застройщиков Казахстана — типовые и индивидуальные решения. У каждой позиции — своя страница с характеристиками, применением и ответами на частые вопросы: нажмите на карточку.
+          Производство ВРУ в Алматы, щиты этажные под заказ, электрооборудование для застройщиков Казахстана — типовые и индивидуальные решения.
         </p>
         <div class="catalog">
 
@@ -446,7 +356,7 @@
 
           <article class="catalog-card fade-up" style="transition-delay:0.2s">
             <div class="catalog-card__img">
-              <img src="assets/primery-rabot/ktpn.webp" alt="КТПН контейнерная трансформаторная подстанция Алматы" width="1000" height="846" loading="lazy">
+              <img src="assets/primery-rabot/ktpn.webp" alt="КТПН, комплектная трансформаторная подстанция, Алматы" width="1000" height="846" loading="lazy">
               <span class="catalog-card__tag">КТПН Алматы</span>
             </div>
             <div class="catalog-card__body">
@@ -455,7 +365,7 @@
                 <span class="catalog-card__num" aria-hidden="true">03</span>
               </div>
               <p class="catalog-card__desc">
-                Контейнерная трансформаторная подстанция для промышленных объектов. Полная защита, экономичность эксплуатации.
+                Комплектная трансформаторная подстанция для промышленных объектов. Полная защита, экономичность эксплуатации.
               </p>
               <ul class="catalog-card__specs">
                 <li><span>Мощность</span><span>25–1000 кВА</span></li>
@@ -544,7 +454,7 @@
          ============================================================ -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <span class="section-eyebrow fade-up">Реализованные объекты и партнёры</span>
+        <span class="section-eyebrow fade-up">Объекты, клиенты, отзывы</span>
         <h2 class="section-title fade-up" id="projects-title">Нам доверяют ведущие компании</h2>
         <p class="section-lead fade-up">
           Электрооборудование Электромир установлено на торговых центрах, жилых комплексах,
@@ -646,13 +556,98 @@
     </section>
 
     <!-- ============================================================
+         ПРИМЕРЫ РАБОТ
+         ============================================================ -->
+    <section class="section section--alt" id="photo" aria-labelledby="photo-title">
+      <div class="container">
+        <h2 class="section-title fade-up" id="photo-title">Примеры наших работ</h2>
+        <p class="section-lead fade-up">
+          Шкафы ВРУ, щиты этажные и оборудование автоматики — собственное производство в Алматы.
+        </p>
+        <div class="gallery" role="list">
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 1 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/3-sm.webp" data-full="assets/primery-rabot/3.webp" alt="Вводной шкаф в цехе перед установкой двери: вводной автомат, счётчик и групповые автоматы на шинах" width="1029" height="1600" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">Шкаф со счётчиком перед установкой двери</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0.1s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 2 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/5-sm.webp" data-full="assets/primery-rabot/5.webp" alt="Две КТПН в синем корпусе с отсеком РУ-0,4 кВ на площадке производства" width="1680" height="1682" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">КТПН на площадке производства</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0.2s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 3 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/7-sm.webp" data-full="assets/primery-rabot/7.webp" alt="Шкаф ВРУ с закрытыми панелями: рукоятки автоматов и счётчик на лицевой стороне" width="1200" height="1600" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">Готовый ВРУ, токоведущие части закрыты</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 4 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/9-sm.webp" data-full="assets/primery-rabot/9.webp" alt="Двухсекционный шкаф ВРУ, смонтированный в электрощитовой: вводные автоматы и отходящие линии" width="1200" height="1600" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">ВРУ в электрощитовой</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0.1s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 5 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/10-sm.webp" data-full="assets/primery-rabot/10.webp" alt="Шкаф на два ввода с контакторами и автоматическими выключателями, дверь открыта" width="757" height="1600" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">Шкаф на два ввода с контакторами</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cap fade-up" style="transition-delay:0.2s" role="listitem">
+            <button type="button" class="gallery__btn" aria-label="Открыть фото 6 в полноэкранном просмотре">
+              <img src="assets/primery-rabot/11-sm.webp" data-full="assets/primery-rabot/11.webp" alt="Распределительный щит: вводной автомат, медные шины и два ряда модульных автоматов" width="1150" height="1600" loading="lazy" class="gallery__img">
+            </button>
+            <figcaption class="pd-photo__caption">Распределительный щит на медных шинах</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ПАРТНЁРЫ
+         ============================================================ -->
+    <section class="section" id="partners" aria-labelledby="partners-title">
+      <div class="container">
+        <h2 class="section-title fade-up" id="partners-title">На каких аппаратах собираем</h2>
+        <p class="section-lead fade-up">
+          Ставим автоматы, контакторы и рубильники этих марок. Какую выбрать, решаем по вашему проекту и бюджету.
+        </p>
+        <div class="partners__grid fade-up" aria-label="Марки комплектующих">
+          <div class="partner">
+            <img src="assets/companies/abb.png" alt="ABB" width="483" height="200" loading="lazy">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/chint.png" alt="Chint" width="483" height="200" loading="lazy">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/schneider.png" alt="Schneider Electric" width="483" height="200" loading="lazy">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/siemens.png" alt="Siemens" width="483" height="200" loading="lazy">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/ekf.png" alt="EKF" width="330" height="220" loading="lazy">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/iek.png" alt="IEK" width="500" height="192" loading="lazy" style="mix-blend-mode: multiply;">
+          </div>
+          <div class="partner">
+            <img src="assets/companies/andeli.png" alt="Andeli" width="800" height="300" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          ПРЕИМУЩЕСТВА
          ============================================================ -->
     <section class="section section--alt" id="benefits" aria-labelledby="benefits-title">
       <div class="container">
         <h2 class="section-title fade-up" id="benefits-title">Почему выбирают Электромир</h2>
         <p class="section-lead fade-up">
-          Компания Электромир специализируется на производстве электрооборудования для жилых, коммерческих и промышленных объектов Казахстана. Собственный производственный цех в Алматы позволяет контролировать качество на каждом этапе — от проектирования до сдачи объекта. Узнайте больше <a href="/o-kompanii">о компании</a>, ознакомьтесь с <a href="#journal">каталогом электрооборудования</a> или свяжитесь с нами в разделе <a href="#contact">контакты</a> — рассчитаем стоимость под ваш проект.
+          Собираем щиты в своём цехе в Алматы с 2004 года. Постоянные клиенты — BI Group, BAZIS и другие застройщики республики. Больше фактов на странице <a href="/o-kompanii">о компании</a>.
         </p>
         <div class="benefits">
 
@@ -664,9 +659,9 @@
                 <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
               </svg>
             </div>
-            <h3 class="benefit__title">Географическая мобильность</h3>
+            <h3 class="benefit__title">Доставляем и монтируем</h3>
             <p class="benefit__text">
-              Работаем по всему Казахстану и странам СНГ. Доставляем и монтируем оборудование на объектах любой удалённости.
+              Работаем по всему Казахстану и странам СНГ, в том числе на удалённых объектах.
             </p>
           </div>
 
@@ -676,9 +671,9 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               </svg>
             </div>
-            <h3 class="benefit__title">Стабильность</h3>
+            <h3 class="benefit__title">Проверяем перед отгрузкой</h3>
             <p class="benefit__text">
-              Более 20 лет на рынке Казахстана. Постоянные клиенты — BI Group, BAZIS и ведущие застройщики республики.
+              Каждый щит собираем по согласованной схеме и проверяем до отправки заказчику.
             </p>
           </div>
 
@@ -689,9 +684,9 @@
                 <polyline points="12 6 12 12 16 14"/>
               </svg>
             </div>
-            <h3 class="benefit__title">Исполнительность</h3>
+            <h3 class="benefit__title">Меняем проект по ходу</h3>
             <p class="benefit__text">
-              Сдача заказов точно в срок. Соблюдаем договорённости и несём ответственность за качество каждого изделия.
+              Изменилось техзадание? С нами можно договориться. Это отмечают и клиенты в отзывах.
             </p>
           </div>
 
@@ -702,9 +697,9 @@
                 <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
               </svg>
             </div>
-            <h3 class="benefit__title">Консалтинг</h3>
+            <h3 class="benefit__title">Собираем по вашей схеме</h3>
             <p class="benefit__text">
-              Производство по типовым и индивидуальным схемам. Технические консультации для инженеров и проектировщиков.
+              Берём типовые и индивидуальные схемы. Инженерам и проектировщикам помогаем подобрать аппараты.
             </p>
           </div>
 
@@ -717,10 +712,10 @@
          ============================================================ -->
     <section class="section" id="delivery" aria-labelledby="delivery-title">
       <div class="container">
-        <span class="section-eyebrow fade-up">Доставка электрооборудования Алматы</span>
-        <h2 class="section-title fade-up" id="delivery-title">Доставка по Алматы и самовывоз</h2>
+        <span class="section-eyebrow fade-up">Доставка и самовывоз</span>
+        <h2 class="section-title fade-up" id="delivery-title">Доставка по Алматы и Казахстану</h2>
         <p class="section-lead fade-up">
-          Доставляем готовое электрооборудование — ВРУ, ЩЭ, КТПН, АВР — по всему городу Алматы. Также доступен самовывоз с нашего производственного цеха на ул. Утеген Батыра 7А.
+          Доставляем готовое электрооборудование — ВРУ, ЩЭ, КТПН, АВР — по Алматы и всему Казахстану. Также доступен самовывоз с нашего производственного цеха на ул. Утеген Батыра 7А.
         </p>
         <div class="delivery__grid">
 
@@ -736,12 +731,12 @@
                   <circle cx="18.5" cy="18.5" r="2.5"/>
                 </svg>
               </div>
-              <h3 class="delivery-card__title">Доставка по Алматы</h3>
+              <h3 class="delivery-card__title">Доставка на объект</h3>
               <p class="delivery-card__desc">
                 Оперативно доставим готовое электрооборудование на ваш объект. Крупногабаритные шкафы и КТПН — отдельно согласуем логистику.
               </p>
               <ul class="delivery-card__list">
-                <li class="delivery-card__list-item delivery-card__list-item--green">По всему городу Алматы</li>
+                <li class="delivery-card__list-item delivery-card__list-item--green">По Алматы и в другие города Казахстана</li>
                 <li class="delivery-card__list-item delivery-card__list-item--green">Удобное время — согласуем с вами</li>
                 <li class="delivery-card__list-item delivery-card__list-item--green">Крупногабарит — по договорённости</li>
               </ul>

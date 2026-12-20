@@ -46,6 +46,7 @@
   --color-bg:           #F5F4F0;
   --color-bg-section:   #ECEAE3;
   --color-green:        #579C46;
+  --color-green-btn: #468038;
   /* Затемнённый зелёный для мелких надписей на светлом фоне — контраст 4.5:1 (AA) */
   --color-green-text:   #417535;
   --color-green-light:  #80C26B;
@@ -181,7 +182,8 @@ address { font-style: normal; }
 /* ============================================================
    ANIMATIONS — Intersection Observer
    ============================================================ */
-.fade-up {
+/* Прячем блоки только когда скрипт загрузился: без него страница видна целиком */
+.js-anim .fade-up {
   opacity: 0;
   transform: translateY(24px);
   /* translateZ(0) переводит на GPU — убирает лаги на iOS */
@@ -189,18 +191,10 @@ address { font-style: normal; }
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.fade-up.visible {
+.js-anim .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
   /* Освобождаем GPU после завершения анимации */
-  will-change: auto;
-}
-
-/* Первый экран главной виден сразу, без ожидания скрипта */
-.hero .fade-up {
-  opacity: 1;
-  transform: none;
-  transition: none;
   will-change: auto;
 }
 
@@ -517,82 +511,6 @@ header.scrolled {
 @keyframes nav-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
-}
-
-/* ============================================================
-   HERO — фоновое фото с оверлеем (оверлей сохраняем)
-   ============================================================ */
-.hero {
-  position: relative;
-  min-height: 88vh;
-  min-height: 88svh;
-  display: flex;
-  align-items: center;
-  padding-top: var(--header-h);
-}
-
-@media (min-width: 768px) {
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-/* picture-обёртка (webp + jpg) не должна влиять на раскладку */
-.hero__bg picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero__bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 17, 18, 0.68);
-}
-
-.hero__content {
-  position: relative;
-  z-index: 1;
-  padding-top: 2rem;
-  padding-bottom: 3rem;
-}
-
-.hero__title {
-  font-family: var(--font-main);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 8vw, 5.5rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin-bottom: 1.5rem;
-}
-
-.hero__title-accent {
-  color: var(--color-green-light);
-}
-
-.hero__subtitle {
-  font-weight: 300;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
-  max-width: 520px;
 }
 
 /* ============================================================
@@ -1551,23 +1469,7 @@ header.scrolled {
   }
 
 
-  /* ── HERO ── */
   /* "электрооборудования" при 2.2rem = 35px не влезает в 361px на iPhone 15 */
-  .hero__title {
-    font-size: clamp(1.75rem, 7.5vw, 2.2rem);
-    overflow-wrap: break-word;
-  }
-
-  .hero__subtitle {
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
-  }
-
-  .hero .btn-primary {
-    width: 100%;
-    justify-content: center;
-  }
-
   /* ── SECTIONS ── */
   .section-title {
     font-size: clamp(1.6rem, 6.5vw, 2rem);
@@ -1786,10 +1688,6 @@ header.scrolled {
   .benefits {
     grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
-  }
-
-  .hero__title {
-    font-size: clamp(3rem, 6vw, 6rem);
   }
 
   .partner img {
@@ -2667,7 +2565,7 @@ header.scrolled {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-up {
+  .js-anim .fade-up {
     opacity: 1;
     transform: none;
     transition: none;
@@ -3585,12 +3483,6 @@ header.scrolled {
   gap: 0.9rem;
 }
 
-.hero .hero__catalog {
-  margin-left: 0.75rem;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
 .pd-cta__form {
   margin-top: 1rem;
   font-size: 0.95rem;
@@ -3606,11 +3498,6 @@ header.scrolled {
 }
 
 @media (max-width: 767px) {
-  .hero .hero__catalog {
-    width: 100%;
-    margin: 0.75rem 0 0;
-  }
-
   .catalog__cta .btn-secondary { width: 100%; }
 }
 
@@ -3630,3 +3517,91 @@ header.scrolled {
 .cat-jump[hidden] { display: none; }
 
 #vidy .pd-head { margin-bottom: 1.25rem; }
+
+/* ============================================================
+   ГЛАВНАЯ — первый экран с фото продукции
+   ============================================================ */
+.pd-hero--home .pd-hero__title { font-size: clamp(2rem, 3.9vw, 3.1rem); }
+.pd-hero--home .pd-hero__lead { max-width: 46ch; }
+.pd-hero--home .pd-hero__stats { margin-top: 0; }
+.pd-hero--home .pd-hero__media img { object-position: 30% 60%; }
+
+@media (min-width: 920px) {
+  .pd-hero--home .pd-hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    row-gap: 2.5rem;
+  }
+  .pd-hero--home .pd-hero__media { grid-column: 2; grid-row: 1; }
+  .pd-hero--home .pd-hero__stats { grid-column: 1 / -1; }
+  .pd-hero--home .pd-hero__media img { aspect-ratio: 1 / 1; }
+}
+
+@media (max-width: 919px) {
+  .pd-hero--home .pd-hero__grid { gap: 1.5rem; }
+}
+
+@media (max-width: 560px) {
+  .pd-hero--home .pd-hero__title { font-size: min(7.2vw, 2rem); }
+  .pd-hero--home .pd-hero__lead { margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.6; }
+  .pd-hero--home .pd-hero__actions .btn-secondary { display: inline-flex; width: 100%; }
+  .pd-hero--home .pd-hero__stats { grid-template-columns: repeat(3, 1fr); }
+  .pd-hero--home .pd-stat { padding: 0.8rem 0.6rem; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, 0.14); }
+  .pd-hero--home .pd-stat:last-child { border-right: 0; }
+  .pd-hero--home .pd-stat__value { font-size: 0.92rem; }
+  .pd-hero--home .pd-stat__label { font-size: 0.68rem; letter-spacing: 0; text-transform: none; }
+}
+
+/* Фото работ с подписью */
+.gallery__item--cap {
+  aspect-ratio: auto;
+  overflow: visible;
+  cursor: default;
+}
+
+.gallery__item--cap .gallery__btn {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Каталог на главной: на телефоне фото слева, текст справа */
+@media (max-width: 767px) {
+  #journal .catalog { gap: 0.8rem; margin-bottom: 1.5rem; }
+  #journal .catalog-card { flex-direction: row; }
+  #journal .catalog-card__img { width: 112px; height: auto; }
+  #journal .catalog-card__img img { position: absolute; inset: 0; }
+  #journal .catalog-card__img::after,
+  #journal .catalog-card__tag,
+  #journal .catalog-card__num,
+  #journal .catalog-card__desc,
+  #journal .catalog-card__article,
+  #journal .catalog-card__specs li:nth-child(2) { display: none; }
+  #journal .catalog-card__body { padding: 1rem; min-width: 0; }
+  #journal .catalog-card__title { margin-bottom: 0; }
+  #journal .catalog-card__specs { margin-top: 0.5rem; }
+  #journal .catalog-card__specs li { padding: 0.3rem 0; border-top: 0; }
+  #journal .catalog-card__actions { margin-top: 0.6rem; padding-top: 0; border-top: 0; }
+  #journal .catalog-card__more { min-height: 44px; }
+  #journal .catalog-card__cta { display: none; }
+  #journal .more-links { margin-top: 1.75rem; }
+}
+
+/* Кнопки: белый текст на зелёном читается и на солнце (контраст 4,8) */
+.btn-primary,
+.header__phone,
+.catalog-card__more,
+.cookie-banner__btn,
+.mobile-bar__btn--wa { background: var(--color-green-btn); }
+
+.btn-primary:hover,
+.header__phone:hover,
+.catalog-card__more:hover,
+.cookie-banner__btn:hover { background: #396A2D; }
+
+@media (max-width: 359px) {
+  #journal .catalog-card__img { width: 84px; }
+  #journal .catalog-card__body { padding: 0.8rem; }
+  #journal .catalog-card__specs li { gap: 0.5rem; font-size: 0.8rem; }
+  #journal .catalog-card__specs li span:first-child { flex-shrink: 1; }
+}

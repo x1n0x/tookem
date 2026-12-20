@@ -95,18 +95,12 @@ const fadeObserver = new IntersectionObserver((entries) => {
   rootMargin: '0px 0px -40px 0px'
 });
 
-// Hero-элементы показываем сразу без observer (они в viewport при загрузке)
-const heroFadeEls = document.querySelectorAll('.hero .fade-up');
-heroFadeEls.forEach((el, i) => {
-  setTimeout(() => el.classList.add('visible'), 150 + i * 120);
-});
-
-// Все остальные .fade-up — через Intersection Observer.
-// Сложный селектор внутри :not() ломает querySelectorAll в старых браузерах,
-// поэтому фильтруем через closest — работает везде, где есть IntersectionObserver.
 document.querySelectorAll('.fade-up').forEach(el => {
-  if (!el.closest('.hero')) fadeObserver.observe(el);
+  // То, что уже на экране, не прячем, чтобы не мигало
+  if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+  else fadeObserver.observe(el);
 });
+document.documentElement.classList.add('js-anim');
 
 // ============================================================
 // LIGHTBOX — просмотр галереи на весь экран
