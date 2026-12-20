@@ -2958,7 +2958,7 @@ header.scrolled {
 }
 
 .pd-table thead th {
-  background: #141d33;
+  background: var(--pd-navy);
   color: #fff;
   font-weight: 700;
 }
@@ -3518,4 +3518,41 @@ header.scrolled {
 @media (max-width: 767px) {
   .gis-map:not(.gis-map--off) { height: 280px; }
   .gis-map__btn { left: 0.75rem; bottom: 0.75rem; }
+}
+
+/* Короткие таблицы с цифрами и на телефоне остаются таблицами */
+@media (max-width: 639px) {
+  .pd-table--num { display: table; font-size: 0.88rem; }
+  .pd-table--num thead { position: static; display: table-header-group; width: auto; height: auto; clip-path: none; }
+  .pd-table--num tbody { display: table-row-group; }
+  .pd-table--num tr { display: table-row; }
+  .pd-table--num th,
+  .pd-table--num tbody th,
+  .pd-table--num td { display: table-cell; margin: 0; padding: 0.65rem 0.5rem; font-size: inherit; }
+  .pd-table--num td::before { content: none; }
+}
+
+@media (max-width: 400px) {
+  .pd-table--num { font-size: 0.8rem; }
+  .pd-table--num th,
+  .pd-table--num tbody th,
+  .pd-table--num td { padding: 0.6rem 0.35rem; }
+}
+
+/* Самые узкие телефоны: длинные слова в заголовке не рвутся */
+@media (max-width: 359px) {
+  .pd-hero .pd-hero__title { font-size: 1.55rem; }
+}
+
+/* Четыре карточки: два ряда по две, без одинокой в последнем ряду */
+@media (min-width: 900px) {
+  .pd-types:has(> .pd-type:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Скачивание бланков */
+.pd-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
