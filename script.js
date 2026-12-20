@@ -371,6 +371,119 @@ if (hasLightbox) {
   }
 }());
 
+// ============================================================
+// МЕНЮ КАТАЛОГА — наведение на десктопе, раскрытие по нажатию на телефоне
+// ============================================================
+(function () {
+  var cat = document.querySelector('.nav-cat');
+  if (!cat) return;
+  var toggle = cat.querySelector('.nav-cat__toggle');
+  var link = cat.querySelector('.nav-cat__link');
+  var timer;
+
+  function setCat(open) {
+    clearTimeout(timer);
+    cat.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', function () { setCat(!cat.classList.contains('open')); });
+
+  // В мобильном меню «Каталог» раскрывает список, ссылка на весь каталог внутри него.
+  // Слушаем на захвате: иначе общий обработчик закроет меню
+  nav.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && link.contains(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      setCat(!cat.classList.contains('open'));
+    }
+  }, true);
+
+  cat.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse' && !nav.classList.contains('open')) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { setCat(true); }, 80);
+    }
+  });
+  cat.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse' && !nav.classList.contains('open')) {
+      clearTimeout(timer);
+      timer = setTimeout(function () { setCat(false); }, 200);
+    }
+  });
+  cat.addEventListener('focusout', function (e) {
+    if (!nav.classList.contains('open') && e.relatedTarget && !cat.contains(e.relatedTarget)) setCat(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cat.classList.contains('open') && !nav.classList.contains('open')) {
+      if (cat.contains(document.activeElement)) toggle.focus();
+      setCat(false);
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!cat.contains(e.target) && !nav.classList.contains('open')) setCat(false);
+  });
+}());
+
+// ============================================================
+// ПОИСК ПО КАТАЛОГУ
+// ============================================================
+(function () {
+  var box = document.getElementById('catFind');
+  var input = document.getElementById('catSearch');
+  if (!box || !input) return;
+  var empty = document.getElementById('catEmpty');
+  var jump = document.querySelector('.cat-jump');
+  var groups = Array.from(document.querySelectorAll('.pd-group'));
+  var norm = function (s) { return s.toLowerCase().replace(/ё/g, 'е').replace(/[\s-]+/g, ' ').trim(); };
+  box.hidden = false;
+
+  input.addEventListener('input', function () {
+    // Отбрасываем окончание длинных слов: «насосы» находит «насос»
+    var words = norm(input.value).split(' ').filter(Boolean).map(function (w) {
+      return w.length > 5 ? w.slice(0, -1) : w;
+    });
+    var total = 0;
+    groups.forEach(function (g) {
+      var shown = 0;
+      g.querySelectorAll('.pd-type').forEach(function (c) {
+        var text = norm(c.textContent + ' ' + c.dataset.k);
+        var ok = words.every(function (w) { return text.indexOf(w) !== -1; });
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.hidden = !shown;
+      total += shown;
+    });
+    empty.hidden = total > 0;
+    jump.hidden = words.length > 0;
+  });
+}());
+
+// ============================================================
+// ЗАЯВКА СО СТРАНИЦЫ ТОВАРА — переносим название в форму
+// ============================================================
+(function () {
+  var KEY = 'request_topic';
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('a[href="/kontakty#requestForm"]')) return;
+    var crumb = document.querySelector('.pd-crumbs__current');
+    try {
+      // Только страницы товаров: у них в меню подсвечен «Каталог»
+      if (crumb && document.querySelector('.nav-cat__link.is-active')) sessionStorage.setItem(KEY, crumb.textContent.trim());
+    } catch (err) {}
+  });
+  var form = document.getElementById('requestForm');
+  if (!form) return;
+  try {
+    var topic = sessionStorage.getItem(KEY);
+    sessionStorage.removeItem(KEY);
+    if (topic && form.elements.message && !form.elements.message.value) {
+      form.elements.message.value = 'Нужен расчёт: ' + topic + '. ';
+    }
+  } catch (err) {}
+}());
+
 // Cookie consent
 (function () {
   var banner = document.getElementById('cookieBanner');

@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
 
-  <link rel="stylesheet" href="/style.css?v=20261220">
+  <link rel="stylesheet" href="/style.css?v=20261221">
   <style>
     .page-404 {
       min-height: calc(100vh - var(--header-h) - 120px);
@@ -145,7 +145,51 @@
 
       <nav class="header__nav" id="nav" aria-label="Основная навигация">
         <ul>
-          <li><a href="/katalog">Каталог</a></li>
+          <li class="nav-cat">
+            <a href="/katalog" class="nav-cat__link">Каталог</a>
+            <button class="nav-cat__toggle" type="button" aria-expanded="false" aria-controls="navCat" aria-label="Разделы каталога">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-cat__panel" id="navCat">
+              <div class="nav-cat__group">
+                <span class="nav-cat__title">Вводные щиты</span>
+                <a href="/vru">Шкафы ВРУ</a>
+                <a href="/vru-s-uchetom">ВРУ с учётом</a>
+                <a href="/vru-s-avr">ВРУ с АВР</a>
+                <a href="/grshch">ГРЩ</a>
+                <a href="/shcho-70">Панели ЩО-70</a>
+              </div>
+              <div class="nav-cat__group">
+                <span class="nav-cat__title">Распределение и учёт</span>
+                <a href="/shchit-etazhnyj">Щиты этажные ЩЭ</a>
+                <a href="/shchit-kvartirnyj">Щиты квартирные</a>
+                <a href="/shchit-ucheta">Щиты учёта ЩУ</a>
+                <a href="/raspredelitelnye-shchity">Щиты ЩО, ЩР, ЩС</a>
+                <a href="/pr-11-shr-11">ПР-11 и ШР-11</a>
+                <a href="/shchit-dlya-strojploshchadki">Щиты для стройки</a>
+              </div>
+              <div class="nav-cat__group">
+                <span class="nav-cat__title">Автоматика</span>
+                <a href="/avr">Щиты АВР</a>
+                <a href="/avr-dlya-generatora">АВР для генератора</a>
+                <a href="/shchsu">Щиты ЩСУ</a>
+                <a href="/yashchiki-upravleniya">Ящики ЯУО и Я5000</a>
+                <a href="/shkaf-upravleniya-nasosami">Управление насосами</a>
+                <a href="/shkaf-upravleniya-ventilyaciej">Управление вентиляцией</a>
+              </div>
+              <div class="nav-cat__group">
+                <span class="nav-cat__title">Подстанции</span>
+                <a href="/ktpn">КТПН / СКТП</a>
+                <a href="/bktp">БКТП и 2КТПН</a>
+                <a href="/stolbovaya-podstanciya">Столбовые СКТП</a>
+                <a href="/kso-kru">КСО и КРУ</a>
+              </div>
+              <div class="nav-cat__foot">
+                <a href="/katalog">Весь каталог</a>
+                <a href="/sborka-elektroshchitov">Сборка щита по вашей схеме</a>
+              </div>
+            </div>
+          </li>
           <li><a href="/o-kompanii">О компании</a></li>
           <li><a href="/stati">Статьи</a></li>
           <li><a href="/kontakty">Контакты</a></li>
@@ -232,6 +276,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261220"></script>
+  <script src="/script.js?v=20261221"></script>
 </body>
 </html>
