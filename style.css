@@ -3559,7 +3559,7 @@ header.scrolled {
 
 /* ============================================================
    ТЕЛЕФОН (до 768px) — компактная вёрстка
-   Работает на страницах с классом m-compact у html: главная, каталог, продукция
+   Работает на страницах с классом m-compact у html: все, кроме 404
    Блок стоит последним и переопределяет базовые стили выше
    ============================================================ */
 .header__nav-mail { display: none; }
@@ -3725,7 +3725,15 @@ header.scrolled {
   .m-compact .map-block__header { border: 1px solid var(--color-border); box-shadow: none; }
   .m-compact .map-block__link { min-height: 44px; }
 
-  /* ── Каталог и страницы продукции ── */
+  /* ── Статьи и «О компании» ── */
+  .m-compact .about-objects { gap: 0.75rem; }
+  .m-compact .about-object { padding: 0.9rem 1.1rem; }
+  .m-compact .about-object__type { font-size: 0.75rem; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+  .m-compact .about-object__desc { line-height: 1.5; }
+  .m-compact .about-principles li { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .m-compact .about-principles li::before { top: 0.95rem; }
+
+  /* ── Внутренние страницы ── */
   .m-compact .pd-hero:not(.pd-hero--home) .pd-hero__inner { padding-top: calc(var(--header-h) + 0.5rem); }
   .m-compact .pd-crumbs { margin-bottom: 0.75rem; font-size: 0.8rem; }
   .m-compact .pd-crumbs ol { row-gap: 0; }
@@ -3874,4 +3882,6 @@ header.scrolled {
     margin-top: 0.3rem;
     line-height: 1.4;
   }
+  /* В статьях подписи короткие, а значения длинные: отдаём место значению */
+  .m-compact:has(.pd-hero--article) .pd-table:not(.pd-table--num) td:not(:has(*)) { grid-template-columns: 33% 1fr; }
 }
